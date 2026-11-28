@@ -7,10 +7,12 @@ const { brand, links } = site;
 <header>
 	<img src={url(`brand/${brand.logo.file}`)} alt="" />
 	<h1>{brand.name}</h1>
-	<p>{brand.tagline}</p>
+	<p class="tagline">{brand.tagline}</p>
 	<a class="shop" href={links.etsy.url}>{links.etsy.label}</a>
-	<p class="custom">{site.customOrders}</p>
-	<a class="email" href={links.email.url}>{links.email.label}</a>
+	<p>
+		<em>{site.customOrders}</em><br />
+		<a href={links.email.url}>{links.email.label}</a>
+	</p>
 </header>
 
 <style>
@@ -18,6 +20,7 @@ const { brand, links } = site;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+		gap: var(--space-l);
 		text-align: center;
 	}
 	img {
@@ -26,16 +29,19 @@ const { brand, links } = site;
 		height: auto;
 	}
 	h1 {
-		margin: var(--space-l) 0 0;
+		margin: 0;
 		font-size: clamp(2rem, 6vw, 2.75rem);
+		line-height: 1;
 		font-weight: normal;
 		letter-spacing: 0.12em;
 	}
-	p {
-		margin: var(--space-m) 0 0;
+	.tagline {
 		max-width: 14em;
+	}
+	p {
+		margin: 0;
 		font-size: 1.125rem;
-		line-height: 1.35;
+		line-height: 1.6;
 		letter-spacing: 0.12em;
 	}
 	a {
@@ -43,7 +49,6 @@ const { brand, links } = site;
 		letter-spacing: 0.12em;
 	}
 	.shop {
-		margin-top: var(--space-l);
 		padding: 0.75rem 2rem;
 		border: 1px solid var(--color-ink);
 		color: var(--color-paper);
@@ -54,12 +59,7 @@ const { brand, links } = site;
 		color: var(--color-ink);
 		background: transparent;
 	}
-	.custom {
-		margin-top: var(--space-xl);
-		font-style: italic;
-	}
-	.email {
-		padding: var(--space-s) var(--space-m);
-		text-underline-offset: 0.35em;
+	p a {
+		text-underline-offset: 0.3em;
 	}
 </style>

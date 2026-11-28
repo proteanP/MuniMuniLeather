@@ -1,14 +1,24 @@
 ---
+import sharp from 'sharp';
 import site from '../content/site.json';
 import { url } from '../lib/url';
+
+// Each photo is a product cut out on a transparent square, centred. Measure the
+// product's own shape so mobile can trim the empty margin and pack photos tightly.
+const photos = await Promise.all(
+	site.photos.map(async (photo) => {
+		const { info } = await sharp(`public/photos/${photo.file}`).trim().toBuffer({ resolveWithObject: true });
+		return { ...photo, aspect: `${info.width} / ${info.height}` };
+	}),
+);
 ---
 
-{site.photos.length > 0 && (
+{photos.length > 0 && (
 	<section>
 		<ul>
-			{site.photos.map((photo) => (
+			{photos.map((photo) => (
 				<li>
-					<img src={url(`photos/${photo.file}`)} alt={photo.alt} width="1000" height="1000" loading="lazy" />
+					<img src={url(`photos/${photo.file}`)} alt={photo.alt} width="1000" height="1000" loading="lazy" style={`--aspect: ${photo.aspect}`} />
 				</li>
 			))}
 		</ul>
@@ -16,7 +26,7 @@ import { url } from '../lib/url';
 )}
 
 <style>
-	/* The photos carry their own transparent margin, so a smaller gap here matches the header's spacing by eye. */
+	/* Phones: two masonry columns, each photo trimmed to its product. */
 	section {
 		margin-top: var(--space-m);
 	}
@@ -24,22 +34,38 @@ import { url } from '../lib/url';
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: var(--space-m);
+		columns: 2;
+		column-gap: var(--space-l);
 	}
 	li {
-		flex: 0 0 calc((100% - var(--space-m)) / 2);
-	}
-	@media (min-width: 48rem) {
-		li {
-			flex-basis: calc((100% - 3 * var(--space-m)) / 4);
-		}
+		break-inside: avoid;
+		padding: var(--space-m) 0;
 	}
 	img {
 		display: block;
 		width: 100%;
 		height: auto;
+		aspect-ratio: var(--aspect);
+		object-fit: cover;
+	}
+	/* Wider screens: centred rows of four untrimmed squares. */
+	@media (min-width: 48rem) {
+		section {
+			margin-top: var(--space-xl);
+		}
+		ul {
+			columns: auto;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: var(--space-m);
+		}
+		li {
+			padding: 0;
+			flex: 0 0 calc((100% - 3 * var(--space-m)) / 4);
+		}
+		img {
+			aspect-ratio: 1;
+		}
 	}
 </style>

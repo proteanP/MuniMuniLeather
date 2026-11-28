@@ -1,7 +1,6 @@
 /* Design tokens: every color, font and spacing value lives here. */
 :root {
   --color-paper: #f4ede1;
-  --color-card: #faf6ee;
   --color-ink: #1f1a17;
   --color-accent: #8a4b2a;
 

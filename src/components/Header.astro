@@ -1,21 +1,42 @@
 ---
 import site from '../content/site.json';
 import { url } from '../lib/url';
-const { brand } = site;
+const { brand, links } = site;
 ---
 
 <header>
-	<img src={url(`brand/${brand.logo.file}`)} alt="" width="96" height="96" />
-	<h1>{brand.name}</h1>
+	<h1><img src={url(`brand/${brand.logo.file}`)} alt={brand.name} /></h1>
 	<p>{brand.tagline}</p>
+	<a href={links.etsy.url}>{links.etsy.label}</a>
 </header>
 
 <style>
-	img {
-		mix-blend-mode: multiply;
+	header {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
 	}
 	h1 {
-		font-family: var(--font-display);
-		font-weight: normal;
+		margin: 0;
+	}
+	img {
+		display: block;
+		width: min(26rem, 82vw);
+		height: auto;
+	}
+	p {
+		margin: var(--space-l) 0 0;
+		max-width: 14em;
+		font-size: 1.125rem;
+		line-height: 1.35;
+		letter-spacing: 0.12em;
+	}
+	a {
+		margin-top: var(--space-l);
+		padding: var(--space-s) var(--space-m);
+		font-size: 1.125rem;
+		letter-spacing: 0.12em;
+		text-underline-offset: 0.35em;
 	}
 </style>

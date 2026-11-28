@@ -5,4 +5,5 @@ import { defineConfig } from 'astro/config';
 // The live site leaves it unset and is served from the root.
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
+  devToolbar: { enabled: false },
 });

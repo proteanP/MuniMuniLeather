@@ -9,6 +9,7 @@ This is a small Astro site. Merging a pull request to `main` publishes it.
   `{ "file": "wallet-brown.webp", "alt": "Brown leather wallet, folded, on a wooden table" }`.
   Every photo needs an `alt` that describes what is in it. The gallery shows photos in the order they are listed. Photos are square product cut-outs on a transparent background. Keep each photo around 1000 px wide and under about 200 KB.
 - Logo: the image file is in `public/brand/`; `brand.logo` in `site.json` points at it. To swap the logo, add the new file there and set `brand.logo.file` to its file name (no folder).
+- The line above the email link: `customOrders` in `src/content/site.json`.
 - Links: `links.etsy` and `links.email` each have the `url` and the `label` shown on the page.
 - Page layout: `src/pages/index.astro` puts the sections in order; each section is one component in `src/components/`. Only edit these to change the layout, not the words.
 

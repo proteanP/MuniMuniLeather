@@ -8,10 +8,9 @@ const { brand, links } = site;
 	<img src={url(`brand/${brand.logo.file}`)} alt="" />
 	<h1>{brand.name}</h1>
 	<p>{brand.tagline}</p>
-	<nav>
-		<a href={links.etsy.url}>{links.etsy.label}</a>
-		<a href={links.email.url}>{links.email.label}</a>
-	</nav>
+	<a class="shop" href={links.etsy.url}>{links.etsy.label}</a>
+	<p class="custom">{site.customOrders}</p>
+	<a class="email" href={links.email.url}>{links.email.label}</a>
 </header>
 
 <style>
@@ -39,16 +38,28 @@ const { brand, links } = site;
 		line-height: 1.35;
 		letter-spacing: 0.12em;
 	}
-	nav {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		margin-top: var(--space-l);
-	}
 	a {
-		padding: var(--space-s) var(--space-m);
 		font-size: 1.125rem;
 		letter-spacing: 0.12em;
+	}
+	.shop {
+		margin-top: var(--space-l);
+		padding: 0.75rem 2rem;
+		border: 1px solid var(--color-ink);
+		color: var(--color-paper);
+		background: var(--color-ink);
+		text-decoration: none;
+	}
+	.shop:hover {
+		color: var(--color-ink);
+		background: transparent;
+	}
+	.custom {
+		margin-top: var(--space-xl);
+		font-style: italic;
+	}
+	.email {
+		padding: var(--space-s) var(--space-m);
 		text-underline-offset: 0.35em;
 	}
 </style>

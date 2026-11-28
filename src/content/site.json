@@ -2,22 +2,52 @@
   "brand": {
     "name": "muni·muni",
     "tagline": "handmade leather in oakland, california",
-    "logo": { "file": "logo.svg" }
+    "logo": {
+      "file": "logo.svg"
+    }
   },
   "meta": {
     "title": "muni·muni: handmade leather in Oakland, California",
     "description": "Handmade leather goods by muni·muni, made in Oakland, California. Shop on Etsy."
   },
   "links": {
-    "etsy": { "url": "https://www.etsy.com/shop/MuniMuniLeather", "label": "shop on etsy" }
+    "etsy": {
+      "url": "https://www.etsy.com/shop/MuniMuniLeather",
+      "label": "shop on etsy"
+    },
+    "email": {
+      "url": "mailto:hello@munimunileather.com",
+      "label": "hello@munimunileather.com"
+    }
   },
   "photos": [
-    { "file": "bags-shearling.webp", "alt": "Cream shearling tote bag with pale natural leather handles and strap" },
-    { "file": "cloud-wallet.webp", "alt": "Tan leather wallet with a wavy cloud-shaped edge, a scalloped flap and two brass snaps" },
-    { "file": "pen-holder.webp", "alt": "Two natural leather pen holders, one decorated with leather flowers, the other holding a white pen" },
-    { "file": "bags-camo.webp", "alt": "Black leather bag with a camouflage-print flap and handles" },
-    { "file": "collar.webp", "alt": "Brown leather dog collar with a brass buckle and ring" },
-    { "file": "keychain.webp", "alt": "Brown leather keychain with a brass clip and a key ring" },
-    { "file": "spectacles-case.webp", "alt": "Brown leather glasses case folded into a boat shape and closed with a snap" }
+    {
+      "file": "bags-shearling.webp",
+      "alt": "Cream shearling tote bag with pale natural leather handles and strap"
+    },
+    {
+      "file": "cloud-wallet.webp",
+      "alt": "Tan leather wallet with a wavy cloud-shaped edge, a scalloped flap and two brass snaps"
+    },
+    {
+      "file": "pen-holder.webp",
+      "alt": "Two natural leather pen holders, one decorated with leather flowers, the other holding a white pen"
+    },
+    {
+      "file": "bags-camo.webp",
+      "alt": "Black leather bag with a camouflage-print flap and handles"
+    },
+    {
+      "file": "collar.webp",
+      "alt": "Brown leather dog collar with a brass buckle and ring"
+    },
+    {
+      "file": "keychain.webp",
+      "alt": "Brown leather keychain with a brass clip and a key ring"
+    },
+    {
+      "file": "spectacles-case.webp",
+      "alt": "Brown leather glasses case folded into a boat shape and closed with a snap"
+    }
   ]
 }

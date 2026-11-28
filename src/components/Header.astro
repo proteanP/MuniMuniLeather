@@ -1,21 +1,65 @@
 ---
 import site from '../content/site.json';
 import { url } from '../lib/url';
-const { brand } = site;
+const { brand, links } = site;
 ---
 
 <header>
-	<img src={url(`brand/${brand.logo.file}`)} alt="" width="96" height="96" />
+	<img src={url(`brand/${brand.logo.file}`)} alt="" />
 	<h1>{brand.name}</h1>
-	<p>{brand.tagline}</p>
+	<p class="tagline">{brand.tagline}</p>
+	<a class="shop" href={links.etsy.url}>{links.etsy.label}</a>
+	<p>
+		<em>{site.customOrders}</em><br />
+		<a href={links.email.url}>{links.email.label}</a>
+	</p>
 </header>
 
 <style>
+	header {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-l);
+		text-align: center;
+	}
 	img {
-		mix-blend-mode: multiply;
+		display: block;
+		width: min(24rem, 80vw);
+		height: auto;
 	}
 	h1 {
-		font-family: var(--font-display);
+		margin: 0;
+		font-size: clamp(2rem, 6vw, 2.75rem);
+		line-height: 1;
 		font-weight: normal;
+		letter-spacing: 0.12em;
+	}
+	.tagline {
+		max-width: 14em;
+	}
+	p {
+		margin: 0;
+		font-size: 1.125rem;
+		line-height: 1.6;
+		letter-spacing: 0.12em;
+	}
+	a {
+		font-size: 1.125rem;
+		letter-spacing: 0.12em;
+	}
+	.shop {
+		padding: 0.75rem 2rem;
+		border: 1px solid var(--color-ink);
+		color: var(--color-paper);
+		background: var(--color-ink);
+		text-decoration: none;
+	}
+	.shop:hover {
+		color: var(--color-ink);
+		background: transparent;
+	}
+	p a {
+		text-underline-offset: 0.3em;
 	}
 </style>

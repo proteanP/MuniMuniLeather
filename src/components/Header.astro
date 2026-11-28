@@ -5,7 +5,8 @@ const { brand, links } = site;
 ---
 
 <header>
-	<h1><img src={url(`brand/${brand.logo.file}`)} alt={brand.name} /></h1>
+	<img src={url(`brand/${brand.logo.file}`)} alt="" />
+	<h1>{brand.name}</h1>
 	<p>{brand.tagline}</p>
 	<nav>
 		<a href={links.etsy.url}>{links.etsy.label}</a>
@@ -20,16 +21,19 @@ const { brand, links } = site;
 		align-items: center;
 		text-align: center;
 	}
-	h1 {
-		margin: 0;
-	}
 	img {
 		display: block;
-		width: min(26rem, 82vw);
+		width: min(24rem, 80vw);
 		height: auto;
 	}
-	p {
+	h1 {
 		margin: var(--space-l) 0 0;
+		font-size: clamp(2rem, 6vw, 2.75rem);
+		font-weight: normal;
+		letter-spacing: 0.12em;
+	}
+	p {
+		margin: var(--space-m) 0 0;
 		max-width: 14em;
 		font-size: 1.125rem;
 		line-height: 1.35;
